@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Consultation - Al-Sadi Connect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <span>📞 +965 55903838</span>
+    <span>✉ contactus@alsdi.com</span>
+
+    <div class="language">
+      <button onclick="setLanguage('en')" id="enBtn" class="active">EN</button>
+      <button onclick="setLanguage('ar')" id="arBtn">العربية</button>
+    </div>
+  </div>
+
+  <nav>
+    <div class="brand">
+      <img src="logo.png" alt="Al-Sadi Logo">
+      <div>
+        <h2 data-en="Al-Sadi Engineering Consultant" data-ar="مكتب الصدي للاستشارات الهندسية">
+          Al-Sadi Engineering Consultant
+        </h2>
+        <p data-en="Free Consultation" data-ar="استشارة مجانية">Free Consultation</p>
+      </div>
+    </div>
+
+    <div class="links">
+      <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a href="index.html#projects" data-en="Projects" data-ar="المشاريع">Projects</a>
+      <a href="index.html#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+    </div>
+  </nav>
+
+  <section class="consultation-page">
+
+    <div class="consultation-box" id="needBox">
+      <p class="label" data-en="Free Consultation" data-ar="استشارة مجانية">Free Consultation</p>
+
+      <h1 data-en="Tell us what you need" data-ar="أخبرنا ماذا تحتاج">
+        Tell us what you need
+      </h1>
+
+      <p data-en="Al-Sadi AI will ask a few questions, create a ticket, and prepare a WhatsApp message."
+         data-ar="سيطرح ذكاء الصدي بعض الأسئلة، ثم ينشئ تذكرة ويجهز رسالة واتساب.">
+        Al-Sadi AI will ask a few questions, create a ticket, and prepare a WhatsApp message.
+      </p>
+
+      <div class="quick-options">
+        <button onclick="chooseNeed('I want to build a new villa')">🏠 New Villa</button>
+        <button onclick="chooseNeed('I need architectural design')">🏛 Architectural Design</button>
+        <button onclick="chooseNeed('I need structural consultation')">📐 Structural Consultation</button>
+        <button onclick="chooseNeed('I need government approvals')">📄 Government Approvals</button>
+        <button onclick="chooseNeed('I want to follow up on an existing project')">📋 Project Follow-up</button>
+        <button onclick="chooseNeed('I have another request')">💬 Other</button>
+      </div>
+
+      <textarea id="clientNeed" placeholder="Example: I want to build a villa and I need to know the required documents."></textarea>
+
+      <button class="gold-full" onclick="startAI()">Continue to Al-Sadi AI</button>
+
+      <p class="discount">Get 30% off when signing a contract</p>
+    </div>
+
+    <div class="consultation-box hidden" id="chatBox">
+      <p class="label">Al-Sadi AI</p>
+
+      <div id="chatMessages" class="chat-messages"></div>
+
+      <div id="chatInputArea" class="chat-input-area">
+        <input id="chatInput" type="text" placeholder="Type your answer...">
+        <button onclick="sendChatAnswer()">Send</button>
+      </div>
+
+      <button id="generateBtn" class="gold-full hidden" onclick="generateTicket()">
+        Generate Ticket & WhatsApp Message
+      </button>
+    </div>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
